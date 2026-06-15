@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <link rel="stylesheet" href="./contact.css">
+</head>
+
+<body>
+  <!-- Page Loader -->
+    <div class="page-loader">
+        <span class="loader-text">📞 🚨 Contact Us 🚨 📞 </span>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+  <section>
+    <div class="form-box">
+      <div class="form-value">
+        <form action="">
+          <h2>Contact Us</h2>
+
+          <div class="inputbox">
+            <ion-icon name="person-outline"></ion-icon>
+            <input type="text" required>
+            <label>Full Name</label>
+          </div>
+
+          <div class="input-group">
+            <input type="email" class="email-field" placeholder=" " required>
+            <label class="email-label">Email Address</label>
+            <span class="icon-wrap">
+              <ion-icon name="mail-outline"></ion-icon>
+            </span>
+          </div>
+
+          <div class="inputbox">
+            <ion-icon name="shield-checkmark-outline"></ion-icon>
+            <input type="text" required>
+            <label>Subject</label>
+          </div>
+
+          <div class="inputbox textarea-box">
+            <ion-icon name="chatbox-ellipses-outline"></ion-icon>
+            <textarea required></textarea>
+            <label>Your Message</label>
+          </div>
+
+          <button type="submit">Send Message</button>
+
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script> // ================= PAGE LOADER (Restored 800ms Delay) =================
+        window.addEventListener('load', function () {
+            const loader = document.querySelector('.page-loader');
+            if (loader) {
+                // Keeps the loader on screen for at least 800ms so it doesn't slide away too fast
+                setTimeout(() => {
+                    loader.classList.add('loaded');
+                }, 800);
+            }
+        });
+
+        // Safe fallback to prevent loader getting stuck if an image fails to load
+        setTimeout(function () {
+            const loader = document.querySelector('.page-loader');
+            if (loader && !loader.classList.contains('loaded')) {
+                loader.classList.add('loaded');
+            }
+        }, 2500);</script>
+        <script>// --- CUSTOM GLOW CURSOR ---
+            const cursorDot = document.getElementById('cursor-dot');
+            const cursorRing = document.getElementById('cursor-ring');
+            if (cursorDot && cursorRing) {
+                document.addEventListener('mousemove', (e) => {
+                    cursorDot.style.left = e.clientX + 'px';
+                    cursorDot.style.top = e.clientY + 'px';
+                    setTimeout(() => {
+                        cursorRing.style.left = e.clientX + 'px';
+                        cursorRing.style.top = e.clientY + 'px';
+                    }, 50);
+                });
+
+                document.querySelectorAll('a, button, .faq-question, .prev, .next, .item').forEach(el => {
+                    el.addEventListener('mouseenter', () => {
+                        cursorDot.style.width = '12px';
+                        cursorDot.style.height = '12px';
+                        cursorRing.style.transform = 'translate(-50%, -50%) scale(1)';
+                        cursorRing.style.borderColor = '#00ff88';
+                        cursorDot.style.background = '#00ff88';
+                    });
+                    el.addEventListener('mouseleave', () => {
+                        cursorDot.style.width = '8px';
+                        cursorDot.style.height = '8px';
+                        cursorRing.style.transform = 'translate(-50%, -50%) scale(1)';
+                        cursorRing.style.borderColor = '#03f7e2';
+                        cursorDot.style.background = '#03f7e2';
+                    });
+                });
+            }
+</script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+</body>
+
+</html>

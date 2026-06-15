@@ -1,0 +1,280 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  /* Cyber-Grid Matrix Ambient Background Style */
+  background: 
+    radial-gradient(circle at 30% 20%, rgba(3, 247, 222, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(122, 0, 255, 0.15) 0%, transparent 45%),
+    linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+    #030712;
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+  padding: 20px;
+}
+
+/* 3D Glassmorphism Form container with Electric Ambient Glow */
+.form-box {
+  position: relative;
+  width: 420px;
+  padding: 40px 30px;
+  background: rgba(8, 10, 15, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 24px;
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.5),
+    0 0 40px rgba(3, 247, 226, 0.15);
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-box:hover {
+  box-shadow: 
+    0 30px 60px -12px rgba(0, 0, 0, 0.6),
+    0 0 50px rgba(3, 247, 226, 0.25);
+}
+
+h2 {
+  font-size: 2.2em;
+  color: #fff;
+  text-align: center;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 15px rgba(3, 247, 226, 0.3);
+}
+
+/* Base input container style applied across all layout boxes */
+.inputbox, .input-group {
+  position: relative;
+  margin: 32px 0;
+  width: 100%;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+  transition: border-color 0.3s ease;
+}
+
+/* Unified floating rule settings for labels to eliminate overlap defects */
+.inputbox label, .input-group .email-label {
+  position: absolute;
+  left: 5px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 1em;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Positional alignment override rule targeting message areas */
+.inputbox.textarea-box label {
+  top: 12px;
+  transform: translateY(0);
+}
+
+/* --- THE FIX LAYER: Prevents label collisions when fields are active or autofilled --- */
+.inputbox input:focus ~ label,
+.inputbox input:valid ~ label,
+.inputbox input:-webkit-autofill ~ label,
+.inputbox textarea:focus ~ label,
+.inputbox textarea:valid ~ label,
+.input-group .email-field:focus ~ .email-label,
+.input-group .email-field:valid ~ .email-label,
+.input-group .email-field:-webkit-autofill ~ .email-label {
+  top: -12px;
+  transform: translateY(0);
+  font-size: 0.85em;
+  color: #03f7e2;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+}
+
+/* Electric Active Underline state highlights */
+.inputbox:focus-within, .input-group:focus-within {
+  border-color: #03f7e2;
+}
+
+/* Fixed input elements standard base rule styles */
+.inputbox input, .input-group .email-field {
+  width: 100%;
+  height: 50px;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  font-size: 1em;
+  padding: 0 35px 0 5px;
+  color: #fff !important;
+}
+
+/* Custom Textarea specific fixes */
+.inputbox textarea {
+  width: 100%;
+  min-height: 80px;
+  background: transparent !important;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  color: #fff !important;
+  padding: 12px 35px 10px 5px;
+  font-family: inherit;
+  font-size: 1em;
+  resize: none;
+}
+
+/* Icon layout and reactive color highlights configuration */
+.inputbox ion-icon, .input-group .icon-wrap {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 1.3em;
+  transition: color 0.3s ease;
+  display: flex;
+  align-items: center;
+}
+
+.inputbox.textarea-box ion-icon {
+  top: 12px;
+  transform: translateY(0);
+}
+
+.inputbox:focus-within ion-icon, .input-group:focus-within .icon-wrap {
+  color: #03f7e2;
+}
+
+/* Cyan Glowing Submit Button with 3D Pop Effects */
+button {
+  width: 100%;
+  height: 48px;
+  border-radius: 40px;
+  background: #03f7e2;
+  color: #030712;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-size: 1em;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 15px rgba(3, 247, 226, 0.3);
+  transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  margin-top: 15px;
+}
+
+button:hover {
+  background: #fff;
+  color: #030712;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(3, 247, 226, 0.5);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* ================= LANDING PAGE ANIMATIONS ================= */
+
+/* Page Load Curtain Reveal */
+.page-loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #080a0f;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.page-loader.loaded {
+    opacity: 0;
+    visibility: hidden;
+}
+
+.page-loader .loader-text {
+    font-family: 'Courier New', monospace;
+    font-size: 1.5rem;
+    color: #03f7e2;
+    text-shadow: 0 0 20px #03f7e2;
+    animation: loaderPulse 0.8s ease infinite alternate;
+}
+
+@keyframes loaderPulse {
+    from {
+        opacity: 0.4;
+        transform: scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Custom Cursor Dot */
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    background: #03f7e2;
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99999;
+    box-shadow: 0 0 10px #03f7e2;
+    transform: translate(-50%, -50%);
+    /* ADD THIS — centers dot on cursor */
+    transition: transform 0.1s ease;
+    mix-blend-mode: difference;
+}
+
+.cursor-ring {
+    width: 35px;
+    height: 35px;
+    border: 1.5px solid rgba(3, 247, 226, 0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 99998;
+    transform: translate(-50%, -50%);
+    /* ADD THIS — centers ring on cursor always */
+    transition: transform 0.25s cubic-bezier(0.25, 1, 0.5, 1),
+        width 0.3s ease, height 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.cursor-ring.hover {
+    width: 55px;
+    height: 55px;
+    border-color: #03f7e2;
+    background: rgba(3, 247, 226, 0.05);
+}
+
+/* Hide custom cursor on mobile/touch devices */
+@media (hover: none) {
+
+    .cursor-dot,
+    .cursor-ring {
+        display: none;
+    }
+}
