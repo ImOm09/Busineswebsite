@@ -312,6 +312,9 @@ https://github.com/om-here-09
 📂 **Repository:**  
 https://github.com/om-here-09/Busineswebsite
 
+📌 **Deployed link:**  
+https://om-here-09.github.io/Busineswebsite/
+
 ---
 
 *Designed and developed business website prototype by OM-HERE-09.*
